@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeDB</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <h2 class="logo">ANIME<span>DB</span></h2>
+        <nav>
+            <a href="#" class="active" data-view="all">⌂ Accueil</a>
+            <a href="#" data-view="all">▣ Bibliothèque</a>
+            <a href="#" data-view="favorites">♡ Favoris</a>
+            <a href="#" data-view="plan-to-watch">◷ À regarder</a>
+            <a href="#" data-view="watching">◷ En cours</a>
+            <a href="#" data-view="completed">✓ Terminés</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <input type="text" id="searchInput"
+                   placeholder="Rechercher un anime...">
+
+            <div class="genre-menu">
+                <details id="genreDropdown">
+                    <summary>
+                        <span id="genreButtonText">Genres</span>
+                        <span>⌄</span>
+                    </summary>
+                    <div class="genre-panel">
+                        <div class="genre-panel-header">
+                            <strong>Choisir les genres</strong>
+                            <button type="button" id="clearGenres">Tout effacer</button>
+                        </div>
+                        <div class="genre-list" id="genreList"></div>
+                    </div>
+                </details>
+            </div>
+
+            <button type="button" class="profile">Mon profil</button>
+        </header>
+
+        <section class="catalog">
+            <div class="catalog-header">
+                <div class="type-filter" role="group" aria-label="Filtrer par type">
+    <button type="button" class="type-btn active" data-type="all">Tout</button>
+    <button type="button" class="type-btn" data-type="anime">Animes</button>
+    <button type="button" class="type-btn" data-type="film">Films</button>
+</div>
+                <div>
+                    <h1>Ma bibliothèque</h1>
+                    <p></p>
+                </div>
+
+                <div class="catalog-actions">
+                    <select id="sortSelect" aria-label="Trier les animes">
+                        <option value="default">Tri par défaut</option>
+                        <option value="rating-desc">★ Meilleure note</option>
+                        <option value="rating-asc">★ Moins bonne note</option>
+                        <option value="name-asc">Nom : A à Z</option>
+                        <option value="name-desc">Nom : Z à A</option>
+                    </select>
+
+                    <button type="button" class="add-button">+ Ajouter un anime</button>
+                </div>
+            </div>
+
+            <div class="anime-grid">
+
+                <article class="anime-card" data-genres="action Comédie École fantaisie romance school-life super-pouvoir surnaturel">
+                    <div class="poster-wrapper">
+                        <img class="anime-poster"
+                             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdcX_IN22RyILUk0yuuo4pZj30H3_fkA0QytV3cpj8Xg&s=10"
+                             alt="Rewrite">
+
+                        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+                        <div class="poster-rating">
+                            <span>★</span>
+                            <input type="text" class="rating-input"
+                                   inputmode="decimal" placeholder="—"
+                                   maxlength="4" aria-label="Ma note sur 10">
+                        </div>
+                    </div>
+                    <h3>Rewrite</h3>
+                    <span>Fantasy • Aventure</span>
+                </article>
+
+                <article class="anime-card" data-genres="Comédie drame romance school-life tranche-de-vie">
+                    <div class="poster-wrapper">
+                        <img class="anime-poster"
+                             src="https://m.media-amazon.com/images/M/MV5BNmE0NjZkNmYtODFlZS00NWRhLTk0N2EtNTAzYWI1Mzg2YzBjXkEyXkFqcGc@._V1_.jpg"
+                             alt="Bottom-tier Character Tomozaki">
+
+                        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+                        <div class="poster-rating">
+                            <span>★</span>
+                            <input type="text" class="rating-input"
+                                   inputmode="decimal" placeholder="—"
+                                   maxlength="4" aria-label="Ma note sur 10">
+                        </div>
+                    </div>
+                    <h3>Bottom-tier Character Tomozaki</h3>
+                    <span>Action • Fantasy</span>
+                </article>
+
+                <article class="anime-card" data-genres="Comédie ecole romance school-life">
+                    <div class="poster-wrapper">
+                        <img class="anime-poster"
+                             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFswFObtyrK9dRWFcsjZNtr9hVpBRLiCF4PIsaCV0QHA&s=10">
+                             alt="High Score Girl">
+
+                        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+                        <div class="poster-rating">
+                            <span>★</span>
+                            <input type="text" class="rating-input"
+                                   inputmode="decimal" placeholder="—"
+                                   maxlength="4" aria-label="Ma note sur 10">
+                        </div>
+                    </div>
+                    <h3>High Score Girl</h3>
+                    <span>Action • Surnaturel</span>
+                </article>
+
+                <article class="anime-card" data-genres="action romance ecole drame">
+                    <div class="poster-wrapper">
+                        <img class="anime-poster"
+                             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb7n8TvytaESILFhDxVEWe-jSer8JkXCjWLfDkrOcfPw&s=10"
+                             alt="The Fruit of Grisaia">
+
+                        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+                        <div class="poster-rating">
+                            <span>★</span>
+                            <input type="text" class="rating-input"
+                                   inputmode="decimal" placeholder="—"
+                                   maxlength="4" aria-label="Ma note sur 10">
+                        </div>
+                    </div>
+                    <h3>The fruit of grisaia</h3>
+                    <span>Action • Romance</span>
+                </article>
+
+                <article class="anime-card" data-genres="action romance ecole fantaisie harem school-life surnaturel Comédie">
+                    <div class="poster-wrapper">
+                        <img class="anime-poster"
+                             src="data:image/jpeg;base64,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"
+                             alt="Blade Dance of the Elementalers">
+
+                        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+                        <div class="poster-rating">
+                            <span>★</span>
+                            <input type="text" class="rating-input"
+                                   inputmode="decimal" placeholder="—"
+                                   maxlength="4" aria-label="Ma note sur 10">
+                        </div>
+                    </div>
+                    <h3>Blade Dance of the Elementalers</h3>
+                    <span>Action • Romance</span>
+                </article>
+
+                <article class="anime-card" data-genres="Comédie Romance tranche-de-vie">
+                    <div class="poster-wrapper">
+                        <img class="anime-poster"
+                        src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzhc-bCVJxb3rf4R5PWWA283jRYvlo1BOMtBjtIJURiQ&s=10"
+                        alt="TONIKAWA: Over the Moon For You">
+                        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+                        <div class="poster-rating">
+                            <span>★</span>
+                            <input type="text" class="rating-input"
+                                   inputmode="decimal" placeholder="—"
+                                   maxlength="4" aria-label="Ma note sur 10">
+                        </div>
+                    </div>
+                    <h3>TONIKAWA: Over the Moon For You</h3>
+                    <span>Action • Romance</span>
+                </article>
+
+                <article class="anime-card" data-genres="Comédie psychologique romance slice-of-life surnaturel vampire">
+                    <div class="poster-wrapper">
+                        <img class="anime-poster"
+                        src="https://static.wikia.nocookie.net/doublage-france/images/9/96/Call_of_the_Night.png/revision/latest/scale-to-width-down/1200?cb=20250203234430&path-prefix=fr"
+                        alt="Call of the night">
+
+                        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+                        <div class="poster-rating">
+                            <span>★</span>
+                            <input type="text" class="rating-input"
+                                   inputmode="decimal" placeholder="—"
+                                   maxlength="4" aria-label="Ma note sur 10">
+                        </div>
+                    </div>
+                    <h3>Call of the night</h3>
+                    <span>Action • Romance</span>
+                </article>
+
+                <article class="anime-card" data-genres="Comédie musique tranche-de-vie">
+                    <div class="poster-wrapper">
+                        <img class="anime-poster"
+                        src="https://franime.fr/_next/image?url=https%3A%2F%2Fmedia.kitsu.app%2Fanime%2F44196%2Fposter_image%2F8a882ca91a826640364578a7c0289fa7.jpg&w=640&q=75"
+                        alt="Bocchi the rock">
+
+                        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+                        <div class="poster-rating">
+                            <span>★</span>
+                            <input type="text" class="rating-input"
+                                   inputmode="decimal" placeholder="—"
+                                   maxlength="4" aria-label="Ma note sur 10">
+                        </div>
+                    </div>
+                    <h3>Bocchi the rock</h3>
+                    <span>Action • Romance</span>
+                </article>
+
+                <article class="anime-card" data-genres="action ecchi fantaisie romance school-life">
+                    <div class="poster-wrapper">
+                        <img class="anime-poster"
+                        src="https://preview.redd.it/the-greatest-demon-lord-is-reborn-as-a-typical-nobody-new-v0-vgfz6dp2dv581.jpg?auto=webp&s=8cb48127d1b4fc66d3d957a0319df00eeb59fe6b"
+                        alt="The Greatest Demon Lord Is Reborn as a Typical Nobody">
+
+                        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+                        <div class="poster-rating">
+                            <span>★</span>
+                            <input type="text" class="rating-input"
+                                   inputmode="decimal" placeholder="—"
+                                   maxlength="4" aria-label="Ma note sur 10">
+                        </div>
+                    </div>
+                    <h3>The Greatest Demon Lord Is Reborn as a Typical Nobody</h3>
+                    <span>Action • Romance</span>
+                </article>
+
+                <article class="anime-card" data-genres="Drame mystere romance surnaturel">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://m.media-amazon.com/images/M/MV5BNjhmN2RmYjgtN2ZlNC00YTdkLWFlMTYtMTdkNzkxMDA0ZjJmXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+             alt="Summer Time Rendering">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>Summer Time Rendering</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="Action Comédie ecchi ecole fantaisie harem romance school-life science-fiction super-pouvoir surnaturel">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://www.nautiljon.com/images/anime/00/45/gakusen_toshi_asterisk_4254.webp"
+             alt="The Asterisk War">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>The Asterisk War</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="Action ecchi fantaisie militaire romance">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://a.storyblok.com/f/178900/640x960/fad204f20a/88192258cb372f6d98f7b197acc293d81659778322_main.jpg/m/filters:quality(95)format(webp)"
+             alt="Our Last Crusade or the Rise of a New World">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>Our Last Crusade or the Rise of a New World</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="action Comédie fantaisie school-life shounen">
+                    <div class="poster-wrapper">
+                        <img class="anime-poster"
+                             src="https://m.media-amazon.com/images/M/MV5BODgwMGJkZWEtNzFjMS00OTlkLTg0MjMtMTY5NmFjZmUwMjJjXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg"
+                             alt="Akashic Records of Bastard Magic Instructor">
+
+                        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+                        <div class="poster-rating">
+                            <span>★</span>
+                            <input type="text" class="rating-input"
+                                   inputmode="decimal" placeholder="—"
+                                   maxlength="4" aria-label="Ma note sur 10">
+                        </div>
+                    </div>
+                    <h3>Akashic Records of Bastard Magic Instructor</h3>
+                    <span>Action • Romance</span>
+                </article>
+
+                <article class="anime-card" data-genres="action aventure Comédie drame ecchi">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://fr.web.img6.acsta.net/pictures/20/04/20/17/08/1245546.jpg"
+             alt="Plunderer">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>Plunderer</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="Action Comédie fantaisie isekai school-life">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://fr.web.img6.acsta.net/pictures/20/07/07/17/15/3086943.jpg"
+             alt="The Misfit Of Demon King Academy">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>The Misfit Of Demon King Academy</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="Action">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://m.media-amazon.com/images/M/MV5BZDMyZWQ4OGQtOWFkNS00MzdkLWI4ODQtZDQyMWQyNGNlZjY4XkEyXkFqcGc@._V1_.jpg"
+             alt="Grisaia: Phantom Trigger the Animation">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>Grisaia: Phantom Trigger the Animation</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="Comédie fantaisie isekai romance surnaturel tranche-de-vie">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://www.nautiljon.com/images/anime/00/96/isekai_shikkaku_11269.webp"
+             alt="No Longer Human…In Another World">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>No Longer Human…In Another World</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="action aventure Comédie fantaisie isekai school-life shounen">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTS9zkTA_hFcRluWJ9ttVMbyeAw2z00XLRqNSb8LUjEzBmY_suoulTE3Mw&s=10"
+             alt="The Strongest Sage with the Weakest Crest">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>The Strongest Sage with the Weakest Crest</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="action ecchi fantaisie harem mecha militaire romance surnaturel violence">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://m.media-amazon.com/images/M/MV5BZmVlODk1ZTYtM2E2Ni00MmU5LWFiMjYtMWQzZmI2ZTEwMjE3XkEyXkFqcGc@._V1_.jpg"
+             alt="AntiMagic Academy 35th Test Platoon">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>AntiMagic Academy 35th Test Platoon</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="Action ecchi École fantaisie harem romance school-life surnaturel violence">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://m.media-amazon.com/images/M/MV5BMWM2MmY5OTEtODQ3NS00NjNkLWJhMzEtYTI1ZGZlZjE2ZDVjXkEyXkFqcGc@._V1_.jpg"
+             alt="Absolute Duo">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>Absolute Duo</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="Action aventure ecchi École fantaisie harem mecha">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://www.nautiljon.com/images/anime/00/69/saijaku_muhai_no_bahamut_4696.webp"
+             alt="Undefeated Bahamut Chronicle">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>Undefeated Bahamut Chronicle</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="Action Aventure Comédie  Drame fantaisie isekai romance">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRL_43P3GsVP0jT9BFyHT-bZ8G6hlMmLtldMkdo4meyaeGXyky3_InT2Vg&s=10"
+             alt="The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>The World's Finest Assassin Gets Reincarnated in Another World as an Aristocrat</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="Comédie drame romance school-life seinen surnaturel">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://m.media-amazon.com/images/M/MV5BNGI0YjdmNGYtZTQ0OC00OWUzLTg2NWMtMjFhNGI1Y2IxNzdmXkEyXkFqcGc@._V1_.jpg"
+             alt="Golden Time">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>Golden Time</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="Comédie drame romance school-life">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://i.pinimg.com/736x/e5/1c/83/e51c83ecaf5db165608f3b808be25648.jpg"
+             alt="The Pet Girl of Sakurasou">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>The Pet Girl of Sakurasou</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="Action Comédie drame school-life surnaturel">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://i.redd.it/wjeamd1wsgf51.png"
+             alt="Angel beats">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>Angel beats</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="action Comédie Drame romance">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://www.nautiljon.com/images/anime/00/85/charlotte_4158.webp"
+             alt="Charlotte">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>Charlotte</h3>
+    <span>Action • Romance</span>
+</article>
+
+<article class="anime-card" data-genres="action Comédie fantaisie vampire">
+    <div class="poster-wrapper">
+        <img class="anime-poster"
+             src="https://media.discordapp.net/attachments/1200844251316097114/1576356372646207568/terakomari_gandezblood_hikikomari_kyuuketsuki_no_monmon_drawn_by_riichu__c0f19bd554380f4b9b1a6df5d3e4633e.jpg?ex=6b0c9fc6&is=6b0b4e46&hm=9e398b95cf576cab239fdf82b69ee767edb6ea16f8fde1b4dc531598cbbe94d2&format=webp"
+             alt="Hikikomari">
+
+        <button type="button" class="favorite-button poster-favorite">☆</button>
+
+        <div class="poster-rating">
+            <span>★</span>
+            <input type="text" class="rating-input"
+                   inputmode="decimal" placeholder="—"
+                   maxlength="4" aria-label="Ma note sur 10">
+        </div>
+    </div>
+    <h3>Hikikomari</h3>
+    <span>Action • Romance</span>
+</article>
+            </div>
+        </section>
+
+        <!-- PAGE PROFIL -->
+        <section class="profile-page" id="profilePage" hidden>
+            <div class="profile-page-header">
+                <h1>Mon profil</h1>
+                <p>Ton espace personnel sur AnimeDB.</p>
+            </div>
+
+            <div class="profile-user">
+                <div class="profile-avatar" id="profileAvatar">A</div>
+                <div>
+                    <h2 id="profileDisplayName">Mon profil</h2>
+                    <p>Membre AnimeDB</p>
+                </div>
+            </div>
+
+            <h2 class="profile-section-title">Ma bibliothèque</h2>
+
+            <div class="profile-stats">
+                <div class="stat-card"><strong id="statTotal">0</strong><span>Animes au total</span></div>
+                <div class="stat-card"><strong id="statWatching">0</strong><span>En cours</span></div>
+                <div class="stat-card"><strong id="statCompleted">0</strong><span>Terminés</span></div>
+                <div class="stat-card"><strong id="statPlan">0</strong><span>À regarder</span></div>
+                <div class="stat-card"><strong id="statFavorites">0</strong><span>Favoris</span></div>
+            </div>
+
+            <div class="profile-edit">
+                <h2>Personnaliser mon profil</h2>
+                <label for="profileName">Mon pseudo</label>
+                <input type="text" id="profileName" placeholder="Ton pseudo">
+
+                <label for="profileFavoriteAnime">Mon anime préféré</label>
+                <select id="profileFavoriteAnime"></select>
+
+                <button type="button" id="saveProfile">Enregistrer mon profil</button>
+                <p id="profileMessage"></p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- FENÊTRE AJOUT ANIME -->
+<div class="add-anime-modal" id="addAnimeModal" hidden>
+    <div class="add-anime-form">
+        <h2>Ajouter un anime</h2>
+
+        <label for="animeName">Nom de l'anime</label>
+        <input type="text" id="animeName" placeholder="Ex : Attack on Titan">
+
+        <label for="animePoster">URL de l'affiche</label>
+        <input type="text" id="animePoster" placeholder="https://...">
+
+        <label for="animeGenres">Genres</label>
+        <input type="text" id="animeGenres" placeholder="action, fantasy, romance">
+
+        <button type="button" id="confirmAddAnime">Ajouter à ma bibliothèque</button>
+        <button type="button" id="closeAddAnime">Annuler</button>
+    </div>
+</div>
+
+<!-- GRANDE FICHE ANIME -->
+<div class="details-modal" id="detailsModal" hidden>
+    <div class="details-panel">
+        <button type="button" class="details-close" id="closeDetails">✕</button>
+
+        <div class="details-heading">
+            <img id="detailsPoster" src="" alt="">
+            <div class="details-heading-info">
+                <h2 id="detailsTitle">Anime</h2>
+                <p id="detailsGenres"></p>
+                <span class="details-hint">Ta fiche personnelle</span>
+            </div>
+        </div>
+
+        <div class="details-fields">
+            <div class="details-field">
+                <label for="detailsStatus">Mon statut</label>
+                <select id="detailsStatus">
+                    <option value="plan-to-watch">À regarder</option>
+                    <option value="watching">En cours</option>
+                    <option value="completed">Terminé</option>
+                    <option value="on-hold">En pause</option>
+                    <option value="dropped">Abandonné</option>
+                </select>
+            </div>
+
+            <div class="details-field">
+                <label for="detailsRating">Ma note sur 10</label>
+                <input type="text" id="detailsRating"
+                       inputmode="decimal" maxlength="4"
+                       placeholder="Ex : 8,5">
+                <p class="field-help">Note de 0 à 10, par demi-point</p>
+            </div>
+
+            <div class="details-field">
+                <label>Progression des épisodes</label>
+                <div class="episode-controls">
+                    <button type="button" id="episodeMinus">−</button>
+                    <input type="number" id="episodeProgress" min="0" value="0">
+                    <span>/</span>
+                    <input type="number" id="episodeTotal" min="0" placeholder="?">
+                    <button type="button" id="episodePlus">+</button>
+                </div>
+                <p class="field-help">Épisodes vus / nombre total d'épisodes</p>
+            </div>
+
+            <div class="details-field">
+                <label for="detailsReview">Mon avis personnel</label>
+                <textarea id="detailsReview" rows="5"
+                          placeholder="Qu'est-ce que tu as pensé de cet anime ?"></textarea>
+            </div>
+        </div>
+
+        <button type="button" class="save-details" id="saveDetails">
+            Enregistrer les modifications
+        </button>
+        <p id="detailsMessage" class="details-message"></p>
+    </div>
+</div>
+
+<script>
+"use strict";
+
+/* SAUVEGARDE */
+
+const STORAGE_KEY = "animeDB";
+const PROFILE_KEY = "animeDBProfile";
+
+function readStorage(key) {
+    try {
+        return JSON.parse(localStorage.getItem(key)) || {};
+    } catch (error) {
+        return {};
+    }
+}
+
+let savedData = readStorage(STORAGE_KEY);
+let profileData = readStorage(PROFILE_KEY);
+
+const searchInput = document.getElementById("searchInput");
+const menuLinks = document.querySelectorAll(".sidebar nav a");
+const pageTitle = document.querySelector(".catalog-header h1");
+const catalog = document.querySelector(".catalog");
+const profileButton = document.querySelector(".profile");
+const profilePage = document.getElementById("profilePage");
+const genreList = document.getElementById("genreList");
+const genreButtonText = document.getElementById("genreButtonText");
+const sortSelect = document.getElementById("sortSelect");
+
+let selectedView = "all";
+let selectedType = "all";
+let selectedGenres = new Set();
+let genreMode = "OR";
+let activeCard = null;
+
+function getAnimeCards() {
+    return [...document.querySelectorAll(".anime-card")];
+}
+
+/* LISTE DES GENRES */
+
+const genres = [
+    ["action", "Action"],
+    ["alien", "Alien"],
+    ["arts-martiaux", "Arts martiaux"],
+    ["aventure", "Aventure"],
+    ["comedie", "Comédie"],
+    ["drame", "Drame"],
+    ["ecchi", "Ecchi"],
+    ["ecole", "École"],
+    ["harem", "Harem"],
+    ["fantasy", "Fantaisie / Fantasy"],
+    ["historique", "Historique"],
+    ["horreur", "Horreur"],
+    ["isekai", "Isekai"],
+    ["josei", "Josei"],
+    ["magie", "Magie"],
+    ["mecha", "Mecha"],
+    ["militaire", "Militaire"],
+    ["musique", "Musique"],
+    ["mystere", "Mystère"],
+    ["parodie", "Parodie"],
+    ["police", "Police"],
+    ["psychologique", "Psychologique"],
+    ["romance", "Romance"],
+    ["school-life", "School life"],
+    ["science-fiction", "Science-fiction"],
+    ["seinen", "Seinen"],
+    ["shoujo", "Shoujo"],
+    ["shoujo-ai", "Shoujo ai"],
+    ["shounen", "Shounen"],
+    ["shounen-ai", "Shounen ai"],
+    ["slice-of-life", "Slice of life"],
+    ["sport", "Sport"],
+    ["super-pouvoir", "Super pouvoir"],
+    ["surnaturel", "Surnaturel"],
+    ["tranche-de-vie", "Tranche de vie"],
+    ["thriller", "Thriller"],
+    ["vampire", "Vampire"],
+    ["violence", "Violence"]
+];
+
+const genreHeader = document.querySelector(".genre-panel-header");
+
+const modeSelect = document.createElement("select");
+modeSelect.id = "genreMode";
+modeSelect.title = "Choisir comment combiner les genres";
+modeSelect.innerHTML = `
+    <option value="OR">OU</option>
+    <option value="AND">ET</option>
+`;
+
+genreHeader.insertBefore(modeSelect, document.getElementById("clearGenres"));
+
+modeSelect.addEventListener("change", () => {
+    genreMode = modeSelect.value;
+    updateAnimeDisplay();
+});
+
+genres.forEach(genre => {
+    const label = document.createElement("label");
+    label.className = "genre-option";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = genre[0];
+
+    const text = document.createElement("span");
+    text.textContent = genre[1];
+
+    checkbox.addEventListener("change", () => {
+        if (checkbox.checked) {
+            selectedGenres.add(genre[0]);
+        } else {
+            selectedGenres.delete(genre[0]);
+        }
+
+        updateGenreButton();
+        updateAnimeDisplay();
+    });
+
+    label.append(checkbox, text);
+    genreList.appendChild(label);
+});
+
+function updateGenreButton() {
+    genreButtonText.textContent = selectedGenres.size === 0
+        ? "Genres"
+        : "Genres (" + selectedGenres.size + ")";
+}
+
+document.getElementById("clearGenres").addEventListener("click", () => {
+    selectedGenres.clear();
+
+    genreList.querySelectorAll("input").forEach(input => {
+        input.checked = false;
+    });
+
+    updateGenreButton();
+    updateAnimeDisplay();
+});
+
+/* NORMALISATION DES GENRES */
+
+function normalizeGenre(value) {
+    const key = value.trim().toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "");
+
+    const aliases = {
+        "fantaisie": "fantasy",
+        "school": "ecole",
+        "school-life": "ecole",
+        "martial-arts": "arts-martiaux",
+        "sci-fi": "science-fiction",
+        "supernatural": "surnaturel",
+        "comedy": "comedie",
+        "mystery": "mystere",
+        "horror": "horreur"
+    };
+
+    return aliases[key] || key;
+}
+
+/* SAUVEGARDER UN ANIME */
+
+function saveAnime(card) {
+    const name = card.querySelector("h3").textContent;
+    const previous = savedData[name] || {};
+    const ratingInput = card.querySelector(".rating-input");
+
+    const animeData = {
+        ...previous,
+        status: card.dataset.status || previous.status || "plan-to-watch",
+        favorite: card.dataset.favorite === "true",
+        rating: ratingInput
+            ? ratingInput.value.trim()
+            : (previous.rating ?? ""),
+        episodeProgress: previous.episodeProgress ?? 0,
+        episodeTotal: previous.episodeTotal ?? "",
+        review: previous.review ?? ""
+    };
+
+    if (card.dataset.custom === "true") {
+        animeData.custom = true;
+        animeData.poster = card.dataset.poster || "";
+        animeData.genres = card.dataset.genres || "";
+    }
+
+    savedData[name] = animeData;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(savedData));
+}
+
+function updateFavoriteButton(button, card) {
+    const favorite = card.dataset.favorite === "true";
+
+    button.textContent = favorite ? "★" : "☆";
+    button.classList.toggle("is-favorite", favorite);
+}
+
+/* CREER UNE CARTE */
+
+function createAnimeCard(anime) {
+    const card = document.createElement("article");
+    card.className = "anime-card";
+    card.dataset.genres = anime.genres || "";
+    card.dataset.custom = "true";
+    card.dataset.poster = anime.poster || "";
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "poster-wrapper";
+
+    const poster = document.createElement("img");
+    poster.className = "anime-poster";
+    poster.alt = anime.name;
+
+    if (anime.poster) {
+        poster.src = anime.poster;
+    }
+
+    const favorite = document.createElement("button");
+    favorite.type = "button";
+    favorite.className = "favorite-button poster-favorite";
+    favorite.textContent = "☆";
+    favorite.setAttribute("aria-label", "Ajouter aux favoris");
+
+    const ratingBadge = document.createElement("div");
+    ratingBadge.className = "poster-rating";
+
+    const ratingStar = document.createElement("span");
+    ratingStar.textContent = "★";
+
+    const ratingInput = document.createElement("input");
+    ratingInput.type = "text";
+    ratingInput.inputMode = "decimal";
+    ratingInput.maxLength = 4;
+    ratingInput.placeholder = "—";
+    ratingInput.className = "rating-input";
+    ratingInput.setAttribute("aria-label", "Ma note sur 10");
+
+    ratingBadge.append(ratingStar, ratingInput);
+    wrapper.append(poster, favorite, ratingBadge);
+
+    const title = document.createElement("h3");
+    title.textContent = anime.name;
+
+    const genreText = document.createElement("span");
+    genreText.textContent = (anime.genres || "")
+        .split(" ")
+        .filter(Boolean)
+        .map(key => genres.find(g => g[0] === key)?.[1] || key)
+        .join(" • ");
+
+    card.append(wrapper, title, genreText);
+    document.querySelector(".anime-grid").appendChild(card);
+
+    return card;
+}
+
+/* INITIALISER LES CARTES */
+
+function initializeCard(card) {
+    const name = card.querySelector("h3").textContent;
+    const favoriteButton = card.querySelector(".favorite-button");
+    const ratingInput = card.querySelector(".rating-input");
+    const savedAnime = savedData[name] || {};
+
+    card.dataset.status = savedAnime.status || "plan-to-watch";
+    card.dataset.favorite = savedAnime.favorite === true ? "true" : "false";
+
+    updateFavoriteButton(favoriteButton, card);
+
+    if (ratingInput) {
+        ratingInput.value = savedAnime.rating ?? "";
+
+        ratingInput.addEventListener("click", event => {
+            event.stopPropagation();
+        });
+
+        ratingInput.addEventListener("change", () => {
+            const value = ratingInput.value.trim().replace(",", ".");
+
+            if (value === "") {
+                ratingInput.value = "";
+                saveAnime(card);
+                updateAnimeDisplay();
+                return;
+            }
+
+            const rating = Number(value);
+
+            if (!Number.isFinite(rating) ||
+                rating < 0 ||
+                rating > 10 ||
+                rating * 2 % 1 !== 0) {
+
+                alert("La note doit être comprise entre 0 et 10, par demi-point.");
+                ratingInput.value = savedData[name]?.rating ?? "";
+                return;
+            }
+
+            ratingInput.value = String(rating);
+            saveAnime(card);
+            updateAnimeDisplay();
+        });
+    }
+
+    favoriteButton.addEventListener("click", event => {
+        event.stopPropagation();
+
+        card.dataset.favorite =
+            card.dataset.favorite === "true" ? "false" : "true";
+
+        updateFavoriteButton(favoriteButton, card);
+        saveAnime(card);
+        updateAnimeDisplay();
+        updateProfileStats();
+    });
+
+    card.addEventListener("click", event => {
+        if (event.target.closest("button, input, select, a")) {
+            return;
+        }
+
+        openDetails(card);
+    });
+}
+
+/* CHARGEMENT DES CARTES */
+
+getAnimeCards().forEach(initializeCard);
+
+Object.entries(savedData).forEach(([name, anime]) => {
+    if (anime && anime.custom === true) {
+        const exists = getAnimeCards().some(card =>
+            card.querySelector("h3").textContent === name
+        );
+
+        if (!exists) {
+            const card = createAnimeCard({
+                name,
+                poster: anime.poster,
+                genres: anime.genres
+            });
+
+            initializeCard(card);
+        }
+    }
+});
+
+/* FICHE DETAILLEE */
+
+const detailsModal = document.getElementById("detailsModal");
+const detailsTitle = document.getElementById("detailsTitle");
+const detailsPoster = document.getElementById("detailsPoster");
+const detailsGenres = document.getElementById("detailsGenres");
+const detailsStatus = document.getElementById("detailsStatus");
+const detailsRating = document.getElementById("detailsRating");
+const episodeProgress = document.getElementById("episodeProgress");
+const episodeTotal = document.getElementById("episodeTotal");
+const detailsReview = document.getElementById("detailsReview");
+const detailsMessage = document.getElementById("detailsMessage");
+
+function openDetails(card) {
+    activeCard = card;
+
+    const name = card.querySelector("h3").textContent;
+    const poster = card.querySelector(".anime-poster");
+    const data = savedData[name] || {};
+
+    detailsTitle.textContent = name;
+    detailsPoster.src = poster?.src || "";
+
+    detailsGenres.textContent = card.dataset.genres
+        .split(" ")
+        .filter(Boolean)
+        .map(key => genres.find(g => g[0] === key)?.[1] || key)
+        .join(" • ");
+
+    detailsStatus.value = data.status || card.dataset.status || "plan-to-watch";
+    detailsRating.value = data.rating ?? card.querySelector(".rating-input")?.value ?? "";
+    episodeProgress.value = data.episodeProgress ?? 0;
+    episodeTotal.value = data.episodeTotal ?? "";
+    detailsReview.value = data.review || "";
+    detailsMessage.textContent = "";
+
+    detailsModal.hidden = false;
+    document.body.classList.add("modal-open");
+}
+
+function closeDetails() {
+    detailsModal.hidden = true;
+    document.body.classList.remove("modal-open");
+    activeCard = null;
+}
+
+document.getElementById("closeDetails").addEventListener("click", closeDetails);
+
+detailsModal.addEventListener("click", event => {
+    if (event.target === detailsModal) {
+        closeDetails();
+    }
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        if (!detailsModal.hidden) {
+            closeDetails();
+        }
+
+        if (!document.getElementById("addAnimeModal").hidden) {
+            document.getElementById("addAnimeModal").hidden = true;
+        }
+    }
+});
+
+/* BOUTONS EPISODES */
+
+document.getElementById("episodeMinus").addEventListener("click", () => {
+    episodeProgress.value = Math.max(
+        0,
+        Number(episodeProgress.value || 0) - 1
+    );
+});
+
+document.getElementById("episodePlus").addEventListener("click", () => {
+    const total = Number(episodeTotal.value);
+    const current = Number(episodeProgress.value || 0);
+
+    episodeProgress.value = episodeTotal.value && total > 0
+        ? Math.min(current + 1, total)
+        : current + 1;
+});
+
+/* ENREGISTRER LA FICHE */
+
+document.getElementById("saveDetails").addEventListener("click", () => {
+    if (!activeCard) return;
+
+    const progress = Number(episodeProgress.value || 0);
+    const total = episodeTotal.value === ""
+        ? ""
+        : Number(episodeTotal.value);
+
+    if (!Number.isInteger(progress) || progress < 0) {
+        alert("La progression doit être un nombre entier positif.");
+        return;
+    }
+
+    if (total !== "" &&
+        (!Number.isInteger(total) || total < 0 || progress > total)) {
+        alert("Le nombre total doit être supérieur ou égal aux épisodes vus.");
+        return;
+    }
+
+    const ratingValue = detailsRating.value.trim().replace(",", ".");
+    const rating = ratingValue === "" ? "" : Number(ratingValue);
+
+    if (ratingValue !== "" &&
+        (!Number.isFinite(rating) ||
+         rating < 0 ||
+         rating > 10 ||
+         rating * 2 % 1 !== 0)) {
+        alert("La note doit être comprise entre 0 et 10, par demi-point.");
+        return;
+    }
+
+    const name = activeCard.querySelector("h3").textContent;
+    const posterRating = activeCard.querySelector(".rating-input");
+
+    if (posterRating) {
+        posterRating.value = rating === "" ? "" : String(rating);
+    }
+
+    const previous = savedData[name] || {};
+
+    savedData[name] = {
+        ...previous,
+        status: detailsStatus.value,
+        favorite: activeCard.dataset.favorite === "true",
+        rating: rating === "" ? "" : String(rating),
+        episodeProgress: progress,
+        episodeTotal: total,
+        review: detailsReview.value.trim()
+    };
+
+    activeCard.dataset.status = detailsStatus.value;
+
+    saveAnime(activeCard);
+    updateAnimeDisplay();
+    updateProfileStats();
+
+    detailsMessage.textContent = "Modifications enregistrées !";
+});
+
+/* AJOUTER UN ANIME */
+
+const addAnimeModal = document.getElementById("addAnimeModal");
+
+document.querySelector(".add-button").addEventListener("click", () => {
+    addAnimeModal.hidden = false;
+});
+
+document.getElementById("closeAddAnime").addEventListener("click", () => {
+    addAnimeModal.hidden = true;
+});
+
+document.getElementById("confirmAddAnime").addEventListener("click", () => {
+    const name = document.getElementById("animeName").value.trim();
+    const poster = document.getElementById("animePoster").value.trim();
+    const genresInput = document.getElementById("animeGenres").value;
+
+    if (!name) {
+        alert("Entre le nom de l'anime.");
+        return;
+    }
+
+    const duplicate = getAnimeCards().some(card =>
+        card.querySelector("h3").textContent.toLowerCase() === name.toLowerCase()
+    );
+
+    if (duplicate) {
+        alert("Cet anime est déjà dans ta bibliothèque.");
+        return;
+    }
+
+    if (poster) {
+        try {
+            const url = new URL(poster);
+
+            if (!["http:", "https:"].includes(url.protocol)) {
+                throw new Error();
+            }
+        } catch {
+            alert("L'adresse de l'affiche doit être une URL valide.");
+            return;
+        }
+    }
+
+    const genreKeys = [...new Set(
+        genresInput.split(/[,;]+/).map(normalizeGenre).filter(Boolean)
+    )];
+
+    const card = createAnimeCard({
+        name,
+        poster,
+        genres: genreKeys.join(" ")
+    });
+
+    initializeCard(card);
+    saveAnime(card);
+
+    document.getElementById("animeName").value = "";
+    document.getElementById("animePoster").value = "";
+    document.getElementById("animeGenres").value = "";
+
+    addAnimeModal.hidden = true;
+
+    updateAnimeDisplay();
+    updateProfileStats();
+});
+
+/* RECHERCHE, FILTRES ET TRI */
+
+function updateAnimeDisplay() {
+    const searchText = searchInput.value.toLowerCase().trim();
+    const grid = document.querySelector(".anime-grid");
+    const cards = getAnimeCards();
+    const sortMode = sortSelect.value;
+
+    cards.sort((a, b) => {
+        const nameA = a.querySelector("h3").textContent;
+        const nameB = b.querySelector("h3").textContent;
+
+        const dataA = savedData[nameA] || {};
+        const dataB = savedData[nameB] || {};
+
+        const ratingA = dataA.rating === "" || dataA.rating == null
+            ? null
+            : Number(dataA.rating);
+
+        const ratingB = dataB.rating === "" || dataB.rating == null
+            ? null
+            : Number(dataB.rating);
+
+        if (sortMode === "rating-desc" || sortMode === "rating-asc") {
+            if (ratingA === null && ratingB !== null) return 1;
+            if (ratingA !== null && ratingB === null) return -1;
+            if (ratingA === null && ratingB === null) return 0;
+
+            return sortMode === "rating-desc"
+                ? ratingB - ratingA
+                : ratingA - ratingB;
+        }
+
+        if (sortMode === "name-asc") {
+            return nameA.localeCompare(nameB, "fr");
+        }
+
+        if (sortMode === "name-desc") {
+            return nameB.localeCompare(nameA, "fr");
+        }
+
+        return 0;
+    });
+
+    cards.forEach(card => grid.appendChild(card));
+
+    cards.forEach(card => {
+        const name = card.querySelector("h3").textContent.toLowerCase();
+        const cardGenres = card.dataset.genres.split(" ").filter(Boolean);
+
+        const matchesSearch = name.includes(searchText);
+
+        const matchesGenre = selectedGenres.size === 0 ||
+            (genreMode === "AND"
+                ? [...selectedGenres].every(genre => cardGenres.includes(genre))
+                : [...selectedGenres].some(genre => cardGenres.includes(genre)));
+
+        const matchesView =
+            selectedView === "all" ||
+            (selectedView === "favorites" && card.dataset.favorite === "true") ||
+            card.dataset.status === selectedView;
+
+        card.style.display =
+            matchesSearch && matchesGenre && matchesView ? "" : "none";
+    });
+}
+
+sortSelect.addEventListener("change", updateAnimeDisplay);
+searchInput.addEventListener("input", updateAnimeDisplay);
+document.querySelectorAll(".type-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        selectedType = button.dataset.type;
+
+        document.querySelectorAll(".type-btn").forEach(item => {
+            item.classList.toggle("active", item === button);
+        });
+
+        updateAnimeDisplay();
+    });
+});
+
+/* NAVIGATION */
+
+menuLinks.forEach(link => {
+    link.addEventListener("click", event => {
+        event.preventDefault();
+
+        profilePage.hidden = true;
+        catalog.hidden = false;
+        profileButton.textContent = "Mon profil";
+
+        selectedView = link.dataset.view;
+
+        menuLinks.forEach(item => item.classList.remove("active"));
+        link.classList.add("active");
+
+        const titles = {
+            all: "Ma bibliothèque",
+            favorites: "Mes favoris",
+            "plan-to-watch": "À regarder",
+            watching: "Animes en cours",
+            completed: "Animes terminés"
+        };
+
+        pageTitle.textContent = titles[selectedView];
+        updateAnimeDisplay();
+        const cardType = card.dataset.type || "anime";
+const matchesType = selectedType === "all" || cardType === selectedType;
+
+card.style.display =
+    matchesSearch && matchesGenre && matchesView && matchesType ? "" : "none";
+    });
+});
+
+/* PROFIL */
+
+const profileName = document.getElementById("profileName");
+const profileDisplayName = document.getElementById("profileDisplayName");
+const profileAvatar = document.getElementById("profileAvatar");
+const profileFavoriteAnime = document.getElementById("profileFavoriteAnime");
+const profileMessage = document.getElementById("profileMessage");
+
+function updateProfileStats() {
+    let watching = 0;
+    let completed = 0;
+    let plan = 0;
+    let favorites = 0;
+
+    const cards = getAnimeCards();
+
+    cards.forEach(card => {
+        if (card.dataset.status === "watching") watching++;
+        if (card.dataset.status === "completed") completed++;
+        if (card.dataset.status === "plan-to-watch") plan++;
+        if (card.dataset.favorite === "true") favorites++;
+    });
+
+    document.getElementById("statTotal").textContent = cards.length;
+    document.getElementById("statWatching").textContent = watching;
+    document.getElementById("statCompleted").textContent = completed;
+    document.getElementById("statPlan").textContent = plan;
+    document.getElementById("statFavorites").textContent = favorites;
+}
+
+function loadProfile() {
+    profileName.value = profileData.name || "";
+    profileDisplayName.textContent = profileData.name || "Mon profil";
+    profileAvatar.textContent = (profileData.name || "A").charAt(0).toUpperCase();
+
+    profileFavoriteAnime.innerHTML = "";
+
+    const defaultOption = document.createElement("option");
+    defaultOption.value = "";
+    defaultOption.textContent = "Choisir un anime";
+    profileFavoriteAnime.appendChild(defaultOption);
+
+    getAnimeCards().forEach(card => {
+        const option = document.createElement("option");
+        option.value = card.querySelector("h3").textContent;
+        option.textContent = option.value;
+        profileFavoriteAnime.appendChild(option);
+    });
+
+    profileFavoriteAnime.value = profileData.favoriteAnime || "";
+    updateProfileStats();
+}
+
+profileButton.addEventListener("click", () => {
+    if (!profilePage.hidden) {
+        profilePage.hidden = true;
+        catalog.hidden = false;
+        profileButton.textContent = "Mon profil";
+    } else {
+        loadProfile();
+        catalog.hidden = true;
+        profilePage.hidden = false;
+        profileButton.textContent = "Retour bibliothèque";
+    }
+});
+
+document.getElementById("saveProfile").addEventListener("click", () => {
+    profileData.name = profileName.value.trim();
+    profileData.favoriteAnime = profileFavoriteAnime.value;
+
+    localStorage.setItem(PROFILE_KEY, JSON.stringify(profileData));
+
+    loadProfile();
+    profileMessage.textContent = "Profil enregistré !";
+});
+
+/* DEMARRAGE */
+
+updateAnimeDisplay();
+updateProfileStats();
+
+</script>
+</body>
+</html>

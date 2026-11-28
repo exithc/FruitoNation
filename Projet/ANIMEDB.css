@@ -1,0 +1,1383 @@
+
+/* ============================= */
+/* RESET */
+/* ============================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ============================= */
+/* DESIGN GENERAL */
+/* ============================= */
+
+body {
+    background: #0c0d12;
+    color: #f1f0f5;
+    font-family: Arial, sans-serif;
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ============================= */
+/* MENU LATERAL */
+/* ============================= */
+
+.sidebar {
+    width: 230px;
+    flex-shrink: 0;
+    background: #13141c;
+    padding: 30px 20px;
+    border-right: 1px solid #252631;
+}
+
+.logo {
+    color: #a78bfa;
+    font-size: 24px;
+    letter-spacing: 2px;
+    margin-bottom: 45px;
+}
+
+.logo span {
+    color: white;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #9999aa;
+    padding: 14px;
+    border-radius: 9px;
+    transition: 0.2s;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #29223e;
+    color: #b99aff;
+}
+
+/* ============================= */
+/* CONTENU PRINCIPAL */
+/* ============================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+/* ============================= */
+/* BARRE DU HAUT */
+/* ============================= */
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 45px;
+}
+
+.topbar input {
+    flex: 1;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    background: #191a24;
+    border: 1px solid #292a38;
+    padding: 15px 18px;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+.topbar input:focus {
+    border-color: #9270e8;
+}
+
+.profile {
+    flex-shrink: 0;
+    cursor: pointer;
+    background: #191a24;
+    color: white;
+    padding: 13px 20px;
+    border: 1px solid #292a38;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.profile:hover {
+    background: #29223e;
+    color: #c4a7ff;
+}
+
+/* ============================= */
+/* TITRE DU CATALOGUE */
+/* ============================= */
+
+.catalog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.catalog-header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.catalog-header p {
+    color: #89899b;
+}
+
+/* ============================= */
+/* BOUTONS */
+/* ============================= */
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 9px;
+    padding: 12px 18px;
+    color: white;
+    background: #7654c9;
+}
+
+/* ============================= */
+/* FILTRES */
+/* ============================= */
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filters button {
+    background: #191a24;
+    border: 1px solid #292a38;
+    color: #aaaaba;
+}
+
+.filters button:hover,
+.filters button.selected {
+    background: #7654c9;
+    color: white;
+}
+
+/* ============================= */
+/* MENU DEROUlant DES GENRES */
+/* ============================= */
+
+.genre-menu {
+    position: relative;
+    margin: 0;
+    max-width: none;
+    flex-shrink: 0;
+    z-index: 20;
+}
+
+#genreDropdown {
+    position: relative;
+}
+
+#genreDropdown summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid #343044;
+    background: #191a24;
+    color: #c4a7ff;
+    font-size: 14px;
+    white-space: nowrap;
+    user-select: none;
+}
+
+#genreDropdown summary::-webkit-details-marker {
+    display: none;
+}
+
+#genreDropdown[open] summary {
+    border-color: #9270e8;
+    background: #29223e;
+}
+
+.genre-panel {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 250px;
+    max-height: 310px;
+    background: #151620;
+    border: 1px solid #343044;
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    z-index: 30;
+}
+
+.genre-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    color: white;
+    font-size: 13px;
+}
+
+.genre-panel-header button {
+    padding: 6px 9px;
+    font-size: 11px;
+    background: #29223e;
+    color: #c4a7ff;
+}
+
+.genre-list {
+    max-height: 220px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-right: 5px;
+}
+
+.genre-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 8px;
+    border-radius: 6px;
+    color: #c4c4d1;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.genre-option:hover {
+    background: #29223e;
+    color: white;
+}
+
+.genre-option input {
+    flex: none;
+    width: auto;
+    accent-color: #9270e8;
+    cursor: pointer;
+}
+
+.genre-list::-webkit-scrollbar {
+    width: 6px;
+}
+
+.genre-list::-webkit-scrollbar-track {
+    background: #191a24;
+    border-radius: 10px;
+}
+
+.genre-list::-webkit-scrollbar-thumb {
+    background: #7654c9;
+    border-radius: 10px;
+}
+
+/* MODE ET / OU */
+
+#genreMode {
+    background: #191a24;
+    color: #c4a7ff;
+    border: 1px solid #343044;
+    border-radius: 6px;
+    padding: 6px;
+    font-size: 12px;
+    cursor: pointer;
+    min-width: 65px;
+}
+
+#genreMode:focus {
+    outline: none;
+    border-color: #9270e8;
+}
+
+/* ============================= */
+/* GRILLE DES ANIMES */
+/* ============================= */
+
+.anime-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 200px));
+    gap: 25px;
+    align-items: start;
+}
+
+/* ============================= */
+/* CARTES ANIME */
+/* ============================= */
+
+.anime-card {
+    width: 100%;
+    min-width: 0;
+}
+
+.anime-card h3 {
+    font-size: 15px;
+    margin-bottom: 6px;
+}
+
+/* On masque les genres affichés sous les titres */
+
+.anime-card > span {
+    display: none;
+}
+
+/* ============================= */
+/* AFFICHE DE L'ANIME */
+/* ============================= */
+
+.poster-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    margin-bottom: 12px;
+    border-radius: 11px;
+    overflow: hidden;
+    background: #191a24;
+}
+
+.poster-wrapper .anime-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    margin: 0;
+    border-radius: 0;
+    transition: transform 0.25s;
+}
+
+.anime-card:hover .anime-poster {
+    transform: scale(1.04);
+}
+
+/* ============================= */
+/* FAVORI SUR L'AFFICHE */
+/* ============================= */
+
+.poster-favorite {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 3;
+
+    width: 38px;
+    height: 38px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: rgba(15, 15, 25, 0.85);
+    color: white;
+    font-size: 23px;
+
+    opacity: 0;
+    transition: opacity 0.2s, background 0.2s, color 0.2s;
+}
+
+/* L'étoile apparaît au survol */
+
+.poster-wrapper:hover .poster-favorite,
+.poster-favorite:focus-visible,
+.poster-favorite.is-favorite {
+    opacity: 1;
+}
+
+/* Anime ajouté aux favoris */
+
+.poster-favorite.is-favorite {
+    color: #ffd76a;
+    background: rgba(30, 25, 15, 0.9);
+}
+
+/* ============================= */
+/* NOTE SUR L'AFFICHE */
+/* ============================= */
+
+.poster-wrapper .rating-input {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    z-index: 2;
+
+    width: 72px;
+    padding: 8px 6px;
+
+    background: rgba(15, 15, 25, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+
+    color: #ffd76a;
+    font-weight: bold;
+    font-size: 13px;
+    text-align: center;
+    outline: none;
+}
+
+.poster-wrapper .rating-input:focus {
+    border-color: #ffd76a;
+}
+
+.poster-wrapper .rating-input::placeholder {
+    color: #d0bd80;
+    font-size: 11px;
+}
+
+/* ============================= */
+/* STATUT DE L'ANIME */
+/* ============================= */
+
+.card-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.status-select {
+    flex: 1;
+    min-width: 0;
+    padding: 9px 7px;
+    background: #191a24;
+    color: white;
+    border: 1px solid #292a38;
+    border-radius: 7px;
+    font-size: 11px;
+}
+
+/* On masque les anciens boutons favoris du bas */
+
+.card-controls .favorite-button {
+    display: none;
+}
+
+/* On masque l'ancienne ligne de notation */
+
+.rating-row {
+    display: none;
+}
+
+/* ============================= */
+/* FENETRE AJOUT ANIME */
+/* ============================= */
+
+.add-anime-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.add-anime-modal[hidden] {
+    display: none;
+}
+
+.add-anime-form {
+    width: 100%;
+    max-width: 450px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #151620;
+    border: 1px solid #292a38;
+    border-radius: 15px;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.add-anime-form h2 {
+    margin-bottom: 10px;
+}
+
+.add-anime-form label {
+    color: #aaaaba;
+    font-size: 14px;
+}
+
+.add-anime-form input,
+.add-anime-form select {
+    width: 100%;
+    padding: 12px;
+    background: #191a24;
+    color: white;
+    border: 1px solid #292a38;
+    border-radius: 8px;
+}
+
+/* ============================= */
+/* PAGE PROFIL */
+/* ============================= */
+
+.profile-page {
+    max-width: 850px;
+}
+
+.profile-page[hidden] {
+    display: none;
+}
+
+.profile-page-header {
+    margin-bottom: 30px;
+}
+
+.profile-page-header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+.profile-page-header p {
+    color: #89899b;
+}
+
+.profile-user {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background: #151620;
+    border: 1px solid #292a38;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 35px;
+}
+
+.profile-avatar {
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #7654c9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.profile-user p {
+    color: #9292a5;
+    margin-top: 6px;
+}
+
+.profile-section-title {
+    margin-bottom: 18px;
+}
+
+/* STATISTIQUES */
+
+.profile-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.stat-card {
+    background: #151620;
+    border: 1px solid #292a38;
+    border-radius: 13px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stat-card strong {
+    color: #b99aff;
+    font-size: 30px;
+}
+
+.stat-card span {
+    color: #9999aa;
+    font-size: 14px;
+}
+
+/* ============================= */
+/* PERSONNALISATION PROFIL */
+/* ============================= */
+
+.profile-edit {
+    margin-top: 35px;
+    padding: 25px;
+    background: #151620;
+    border: 1px solid #292a38;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.profile-edit h2 {
+    margin-bottom: 8px;
+}
+
+.profile-edit label {
+    color: #aaaaba;
+    font-size: 14px;
+}
+
+.profile-edit input,
+.profile-edit select {
+    width: 100%;
+    padding: 13px;
+    background: #191a24;
+    border: 1px solid #292a38;
+    border-radius: 9px;
+    color: white;
+}
+
+.profile-edit input:focus,
+.profile-edit select:focus {
+    outline: none;
+    border-color: #9270e8;
+}
+
+#saveProfile {
+    margin-top: 8px;
+}
+
+#profileMessage {
+    color: #b99aff;
+    font-size: 13px;
+}
+
+/* ============================= */
+/* RESPONSIVE */
+/* ============================= */
+
+@media (max-width: 600px) {
+    .profile-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .sidebar {
+        width: 170px;
+        padding: 20px 10px;
+    }
+
+    .catalog-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .topbar {
+        flex-wrap: wrap;
+    }
+
+    .topbar input {
+        flex-basis: 100%;
+        max-width: 100%;
+    }
+
+    .genre-panel {
+        left: 0;
+    }
+
+    /* Sur téléphone, le bouton favori reste visible */
+
+    .poster-favorite {
+        opacity: 1;
+    }
+}
+
+/* ============================= */
+/* PETITES ANIMATIONS */
+/* ============================= */
+
+button,
+.status-select,
+#genreDropdown summary {
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+/* Note discrète sur l'affiche */
+.poster-wrapper .rating-input {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* La note apparaît au survol du poster */
+.poster-wrapper:hover .rating-input,
+.poster-wrapper .rating-input:focus {
+    opacity: 1;
+}
+
+/* Sur écran tactile, la note reste accessible */
+@media (hover: none) {
+    .poster-wrapper .rating-input {
+        opacity: 1;
+    }
+}
+
+/* Étoile discrète sur les posters */
+.poster-favorite {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* Apparition au survol */
+.poster-wrapper:hover .poster-favorite,
+.poster-favorite:focus {
+    opacity: 1;
+}
+
+/* Toujours visible si l'anime est en favori */
+.poster-favorite.is-favorite {
+    opacity: 1;
+}
+
+/* Sur téléphone */
+@media (hover: none) {
+    .poster-favorite {
+        opacity: 1;
+    }
+}
+
+/* Étoile cachée par défaut */
+.poster-wrapper .poster-favorite {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+/* Visible uniquement au survol du poster */
+.poster-wrapper:hover .poster-favorite,
+.poster-wrapper .poster-favorite:focus {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* Sur écran tactile */
+@media (hover: none) {
+    .poster-wrapper .poster-favorite {
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+}
+
+/* ============================= */
+/* NOUVELLE FICHE ANIME */
+/* ============================= */
+
+.anime-card {
+    cursor: pointer;
+}
+
+.anime-card .poster-wrapper {
+    cursor: pointer;
+}
+
+/* Fond sombre derrière la fiche */
+
+.details-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(0, 0, 0, 0.82);
+    backdrop-filter: blur(7px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.details-modal[hidden] {
+    display: none;
+}
+
+/* Grande fenêtre */
+
+.details-panel {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: #151620;
+    border: 1px solid #343044;
+    border-radius: 18px;
+    padding: 30px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+}
+
+/* Bouton fermer */
+
+.details-close {
+    position: absolute;
+    top: 17px;
+    right: 17px;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    background: #252633;
+    color: #aaaaba;
+    font-size: 17px;
+}
+
+.details-close:hover {
+    background: #3a2d55;
+    color: white;
+}
+
+/* En-tête */
+
+.details-heading {
+    display: flex;
+    gap: 22px;
+    align-items: center;
+    padding-right: 35px;
+    margin-bottom: 30px;
+}
+
+.details-heading img {
+    width: 125px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #252633;
+}
+
+.details-heading-info h2 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.details-heading-info p {
+    color: #b99aff;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.details-hint {
+    display: inline-block;
+    margin-top: 15px;
+    color: #77778b;
+    font-size: 12px;
+}
+
+/* Champs */
+
+.details-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.details-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.details-field label {
+    color: #c4a7ff;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.details-field input,
+.details-field select,
+.details-field textarea {
+    width: 100%;
+    padding: 13px;
+    background: #191a24;
+    border: 1px solid #343044;
+    border-radius: 9px;
+    color: white;
+    font: inherit;
+    outline: none;
+}
+
+.details-field input:focus,
+.details-field select:focus,
+.details-field textarea:focus {
+    border-color: #9270e8;
+}
+
+.details-field textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.field-help {
+    color: #77778b;
+    font-size: 12px;
+}
+
+/* Progression */
+
+.episode-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.episode-controls input {
+    width: 90px;
+    text-align: center;
+}
+
+.episode-controls span {
+    color: #9999aa;
+}
+
+.episode-controls button {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    font-size: 20px;
+    background: #29223e;
+    color: #c4a7ff;
+}
+
+.episode-controls button:hover {
+    background: #7654c9;
+    color: white;
+}
+
+/* Enregistrer */
+
+.save-details {
+    width: 100%;
+    margin-top: 25px;
+    padding: 15px;
+    background: #7654c9;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.save-details:hover {
+    background: #8969dc;
+}
+
+.details-message {
+    color: #b99aff;
+    font-size: 13px;
+    text-align: center;
+    margin-top: 12px;
+}
+
+body.modal-open {
+    overflow: hidden;
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    .details-modal {
+        padding: 10px;
+    }
+
+    .details-panel {
+        padding: 20px;
+        max-height: 95vh;
+    }
+
+    .details-heading img {
+        width: 95px;
+        height: 135px;
+    }
+
+    .details-heading-info h2 {
+        font-size: 19px;
+    }
+
+    .episode-controls {
+        gap: 6px;
+    }
+
+    .episode-controls input {
+        width: 65px;
+    }
+}
+/* ============================= */
+/* NOUVELLE NOTE SUR LE POSTER */
+/* ============================= */
+
+.poster-wrapper .poster-rating {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 5px 8px;
+
+    background: rgba(12, 13, 18, 0.72);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.poster-wrapper .poster-rating span {
+    color: #ffd76a;
+    font-size: 14px;
+}
+
+.poster-wrapper .rating-input {
+    width: 35px;
+    min-width: 0;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.poster-wrapper .rating-input::placeholder {
+    color: #aaaaba;
+}
+
+/* Apparition au survol */
+
+.poster-wrapper:hover .poster-rating,
+.poster-wrapper .poster-rating:focus-within {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Téléphone : note toujours accessible */
+
+@media (hover: none) {
+    .poster-wrapper .poster-rating {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+/* NOUVELLE NOTE SUR LE POSTER */
+
+.poster-wrapper .poster-rating {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 5px 8px;
+    background: rgba(12, 13, 18, 0.72);
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 7px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.poster-wrapper .poster-rating span {
+    color: #ffd76a;
+    font-size: 14px;
+}
+
+.poster-wrapper .rating-input {
+    width: 35px;
+    min-width: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.poster-wrapper .rating-input::placeholder {
+    color: #aaaaba;
+}
+
+.poster-wrapper:hover .poster-rating,
+.poster-wrapper .poster-rating:focus-within {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (hover: none) {
+    .poster-wrapper .poster-rating {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+/* Note sur l'affiche : étoile + chiffre */
+.poster-wrapper .poster-rating {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    width: fit-content;
+    min-width: 58px;
+    box-sizing: border-box;
+    padding: 5px 8px;
+
+    background: rgba(12, 13, 18, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 7px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+}
+
+.poster-wrapper:hover .poster-rating,
+.poster-rating:focus-within {
+    opacity: 1;
+    visibility: visible;
+}
+
+.poster-wrapper .poster-rating span {
+    display: inline-block;
+    color: #ffd76a;
+    font-size: 14px;
+    line-height: 1;
+}
+
+.poster-wrapper .poster-rating .rating-input {
+    display: block;
+    width: 30px;
+    min-width: 30px;
+    height: 18px;
+    box-sizing: border-box;
+
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 18px;
+    text-align: center;
+    opacity: 1;
+    cursor: text;
+}
+
+.poster-wrapper .rating-input::placeholder {
+    color: #aaaaba;
+}
+
+@media (hover: none) {
+    .poster-wrapper .poster-rating {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+/* ============================= */
+/* NOTE SUR L'AFFICHE */
+/* ============================= */
+
+.poster-wrapper .poster-rating {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    z-index: 5;
+
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    width: auto;
+    min-width: 65px;
+    height: 30px;
+    padding: 4px 8px;
+
+    background: rgba(12, 13, 18, 0.85);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 7px;
+
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease;
+}
+
+/* Étoile à gauche */
+.poster-wrapper .poster-rating span {
+    position: static;
+    display: inline-block;
+    color: #ffd76a;
+    font-size: 15px;
+    line-height: 1;
+}
+
+/* Chiffre à droite */
+.poster-wrapper .poster-rating .rating-input {
+    position: static;
+    display: block;
+
+    width: 30px;
+    min-width: 30px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: center;
+    line-height: 20px;
+    opacity: 1;
+}
+
+/* Affichage au survol */
+.poster-wrapper:hover .poster-rating,
+.poster-wrapper .poster-rating:focus-within {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Sur téléphone */
+@media (hover: none) {
+    .poster-wrapper .poster-rating {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+/* ============================= */
+/* WALLPAPER PERSONNALISABLE */
+/* ============================= */
+
+body {
+    position: relative;
+    isolation: isolate;
+    background: #0c0d12;
+}
+
+/* Image en arrière-plan */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background-image: url("images/atk-wallpaper.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    opacity: 0.25;
+}
+
+/* Sidebar semi-transparente */
+
+.sidebar {
+    background: rgba(19, 20, 28, 0.82);
+}
+/* ============================= */
+/* FILTRE ANIME / FILM */
+/* ============================= */
+
+.catalog-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.type-filter {
+    display: flex;
+    gap: 4px;
+    padding: 4px;
+    background: rgba(25, 26, 36, 0.8);
+    backdrop-filter: blur(5px);
+    border: 1px solid #292a38;
+    border-radius: 10px;
+}
+
+.type-filter .type-btn {
+    padding: 8px 14px;
+    font-size: 13px;
+    background: transparent;
+    color: #9999aa;
+    border-radius: 7px;
+    transition: background 0.2s, color 0.2s;
+}
+
+.type-filter .type-btn:hover {
+    background: #29223e;
+    color: #c4a7ff;
+}
+
+.type-filter .type-btn.active {
+    background: #7654c9;
+    color: white;
+}
+
+/* Bonus : ton menu de tri assorti au reste */
+#sortSelect {
+    padding: 11px 14px;
+    background: rgba(25, 26, 36, 0.8);
+    color: #c4a7ff;
+    border: 1px solid #292a38;
+    border-radius: 10px;
+    cursor: pointer;
+    outline: none;
+}
+
+#sortSelect:focus {
+    border-color: #9270e8;
+}
