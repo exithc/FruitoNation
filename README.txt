@@ -1,0 +1,1 @@
+Ce site est un projet éducatif à but non lucratif et que les visuels appartiennent à leurs auteurs respectifs.

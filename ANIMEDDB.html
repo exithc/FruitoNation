@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnimeDB</title>
+    <link rel="stylesheet" href="ANIMEDB.css">
+</head>
+<script type="module" src="./js/supabase.js"></script>
+<body>
+
+<div class="app">
+    <aside class="sidebar">
+        <h2 class="logo">ANIME<span>DB</span></h2>
+        <nav>
+            <a href="#" class="active" data-view="all">⌂ Accueil</a>
+            <a href="#" data-view="all">▣ Bibliothèque</a>
+            <a href="#" data-view="favorites">♡ Favoris</a>
+            <a href="#" data-view="plan-to-watch">◷ À regarder</a>
+            <a href="#" data-view="watching">◷ En cours</a>
+            <a href="#" data-view="completed">✓ Terminés</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <input type="text" id="searchInput"
+                   placeholder="Rechercher un anime...">
+
+            <div class="genre-menu">
+                <details id="genreDropdown">
+                    <summary>
+                        <span id="genreButtonText">Genres</span>
+                        <span>⌄</span>
+                    </summary>
+                    <div class="genre-panel">
+                        <div class="genre-panel-header">
+                            <strong>Choisir les genres</strong>
+                            <button type="button" id="clearGenres">Tout effacer</button>
+                        </div>
+                        <div class="genre-list" id="genreList"></div>
+                    </div>
+                </details>
+            </div>
+
+            <button type="button" class="profile" id="loginButton">Se connecter</button>
+            <button type="button" class="profile" id="profileButton" hidden>Mon profil</button>
+        </header>
+
+        <section class="catalog">
+            <div class="catalog-header">
+                <div class="type-filter" role="group" aria-label="Filtrer par type">
+    <button type="button" class="type-btn active" data-type="all">Tout</button>
+    <button type="button" class="type-btn" data-type="anime">Animes</button>
+    <button type="button" class="type-btn" data-type="film">Films</button>
+</div>
+                <div>
+                    <h1>Ma bibliothèque</h1>
+                    <p></p>
+                </div>
+
+                <div class="catalog-actions">
+                    <select id="sortSelect" aria-label="Trier les animes">
+                        <option value="default">Tri par défaut</option>
+                        <option value="rating-desc">★ Meilleure note</option>
+                        <option value="rating-asc">★ Moins bonne note</option>
+                        <option value="name-asc">Nom : A à Z</option>
+                        <option value="name-desc">Nom : Z à A</option>
+                    </select>
+
+                    <button type="button" class="add-button">+ Ajouter un anime</button>
+                </div>
+            </div>
+
+            <div class="anime-grid">
+            </div>
+        </section>
+
+        <!-- PAGE PROFIL -->
+        <section class="profile-page" id="profilePage" hidden>
+            <div class="profile-page-header">
+                <h1>Mon profil</h1>
+                <p>Ton espace personnel sur AnimeDB.</p>
+            </div>
+
+            <div class="profile-user">
+                <div class="profile-avatar" id="profileAvatar">A</div>
+                <div>
+                    <h2 id="profileDisplayName">Mon profil</h2>
+                    <p>Membre AnimeDB</p>
+                </div>
+            </div>
+
+            <h2 class="profile-section-title">Ma bibliothèque</h2>
+
+            <div class="profile-stats">
+                <div class="stat-card"><strong id="statTotal">0</strong><span>Animes au total</span></div>
+                <div class="stat-card"><strong id="statWatching">0</strong><span>En cours</span></div>
+                <div class="stat-card"><strong id="statCompleted">0</strong><span>Terminés</span></div>
+                <div class="stat-card"><strong id="statPlan">0</strong><span>À regarder</span></div>
+                <div class="stat-card"><strong id="statFavorites">0</strong><span>Favoris</span></div>
+            </div>
+
+            <div class="profile-edit">
+                <h2>Personnaliser mon profil</h2>
+                <label for="profileName">Mon pseudo</label>
+                <input type="text" id="profileName" placeholder="Ton pseudo">
+
+                <label for="profileFavoriteAnime">Mon anime préféré</label>
+                <select id="profileFavoriteAnime"></select>
+
+                <button type="button" id="saveProfile">Enregistrer mon profil</button>
+                <p id="profileMessage"></p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<!-- FENÊTRE AJOUT ANIME -->
+<div class="add-anime-modal" id="addAnimeModal" hidden>
+    <div class="add-anime-form">
+        <h2>Ajouter un anime</h2>
+
+        <label for="animeName">Nom de l'anime</label>
+        <input type="text" id="animeName" placeholder="Ex : Attack on Titan">
+
+        <label for="animePoster">URL de l'affiche</label>
+        <input type="text" id="animePoster" placeholder="https://...">
+
+        <label for="animeGenres">Genres</label>
+        <input type="text" id="animeGenres" placeholder="action, fantasy, romance">
+
+        <button type="button" id="confirmAddAnime">Ajouter à ma bibliothèque</button>
+        <button type="button" id="closeAddAnime">Annuler</button>
+    </div>
+</div>
+<!-- FENÊTRE CONNEXION / INSCRIPTION -->
+<div class="add-anime-modal" id="authModal" hidden>
+    <div class="add-anime-form">
+        <h2 id="authTitle">Connexion</h2>
+
+        <label for="authEmail">E-mail</label>
+        <input type="email" id="authEmail" placeholder="ton@email.com">
+
+        <label for="authPassword">Mot de passe</label>
+        <input type="password" id="authPassword" placeholder="6 caractères minimum">
+
+        <!-- Visible uniquement en mode inscription -->
+        <div id="authUsernameField" hidden>
+            <label for="authUsername">Pseudo</label>
+            <input type="text" id="authUsername" placeholder="Ton pseudo visible par les autres">
+        </div>
+
+        <button type="button" id="authSubmit">Se connecter</button>
+        <button type="button" id="authSwitch">Pas de compte ? S'inscrire</button>
+        <p id="authMessage"></p>
+    </div>
+</div>
+<!-- GRANDE FICHE ANIME -->
+<div class="details-modal" id="detailsModal" hidden>
+    <div class="details-panel">
+        <button type="button" class="details-close" id="closeDetails">✕</button>
+
+        <div class="details-heading">
+            <img id="detailsPoster" src="" alt="">
+            <div class="details-heading-info">
+                <h2 id="detailsTitle">Anime</h2>
+                <p id="detailsGenres"></p>
+                <span class="details-hint">Ta fiche personnelle</span>
+            </div>
+        </div>
+
+        <div class="details-fields">
+            <div class="details-field">
+                <label for="detailsStatus">Mon statut</label>
+                <select id="detailsStatus">
+                    <option value="plan-to-watch">À regarder</option>
+                    <option value="watching">En cours</option>
+                    <option value="completed">Terminé</option>
+                    <option value="on-hold">En pause</option>
+                    <option value="dropped">Abandonné</option>
+                </select>
+            </div>
+
+            <div class="details-field">
+                <label for="detailsRating">Ma note sur 10</label>
+                <input type="text" id="detailsRating"
+                       inputmode="decimal" maxlength="4"
+                       placeholder="Ex : 8,5">
+                <p class="field-help">Note de 0 à 10, par demi-point</p>
+            </div>
+
+            <div class="details-field">
+                <label>Progression des épisodes</label>
+                <div class="episode-controls">
+                    <button type="button" id="episodeMinus">−</button>
+                    <input type="number" id="episodeProgress" min="0" value="0">
+                    <span>/</span>
+                    <input type="number" id="episodeTotal" min="0" placeholder="?">
+                    <button type="button" id="episodePlus">+</button>
+                </div>
+                <p class="field-help">Épisodes vus / nombre total d'épisodes</p>
+            </div>
+
+            <div class="details-field">
+                <label for="detailsReview">Mon avis personnel</label>
+                <textarea id="detailsReview" rows="5"
+                          placeholder="Qu'est-ce que tu as pensé de cet anime ?"></textarea>
+            </div>
+        </div>
+
+        <button type="button" class="save-details" id="saveDetails">
+            Enregistrer les modifications
+        </button>
+        <p id="detailsMessage" class="details-message"></p>
+    </div>
+</div>
+
+
+
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
